@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum StatusPengajuan {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+  SELESAI
+  DIBATALKAN
+}
+
+model Divisi {
+  id           Int         @id @default(autoincrement())
+  nama         String      @unique
+  paguAnggaran Decimal     @db.Decimal(15, 2)
+  sisaAnggaran Decimal     @db.Decimal(15, 2)
+  pengajuan    Pengajuan[]
+  createdAt    DateTime    @default(now())
+}
+
+model Kategori {
+  id    Int             @id @default(autoincrement())
+  nama  String          @unique
+  items ItemPengajuan[]
+}
+
+model Tag {
+  id        Int            @id @default(autoincrement())
+  nama      String         @unique
+  pengajuan PengajuanTag[]
+}
+
+model Pengajuan {
+  id              Int             @id @default(autoincrement())
+  kode            String          @unique
+  judul           String
+  deskripsi       String?
+  divisiId        Int
+  divisi          Divisi          @relation(fields: [divisiId], references: [id])
+  status          StatusPengajuan @default(DIAJUKAN)
+  totalNominal    Decimal         @db.Decimal(15, 2)
+  alasanPenolakan String?
+  items           ItemPengajuan[]
+  tags            PengajuanTag[]
+  logs            LogAktivitas[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model ItemPengajuan {
+  id          Int       @id @default(autoincrement())
+  pengajuanId Int
+  pengajuan   Pengajuan @relation(fields: [pengajuanId], references: [id], onDelete: Cascade)
+  kategoriId  Int
+  kategori    Kategori  @relation(fields: [kategoriId], references: [id])
+  namaBarang  String
+  jumlah      Int
+  hargaSatuan Decimal   @db.Decimal(15, 2)
+  subtotal    Decimal   @db.Decimal(15, 2)
+}
+
+// Tabel penghubung relasi Many-to-Many (Pengajuan <-> Tag)
+model PengajuanTag {
+  pengajuanId Int
+  tagId       Int
+  pengajuan   Pengajuan @relation(fields: [pengajuanId], references: [id], onDelete: Cascade)
+  tag         Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([pengajuanId, tagId])
+}
+
+model LogAktivitas {
+  id          Int       @id @default(autoincrement())
+  pengajuanId Int
+  pengajuan   Pengajuan @relation(fields: [pengajuanId], references: [id], onDelete: Cascade)
+  aksi        String
+  statusLama  String?
+  statusBaru  String
+  catatan     String?
+  createdAt   DateTime  @default(now())
+}

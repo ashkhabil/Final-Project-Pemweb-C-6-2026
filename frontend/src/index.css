@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Opsi 1 GSM: Warm Paper & Deep Forest Pine + Terracotta */
+  --color-canvas: #F3EFE7;
+  --color-surface: #FCFBF8;
+  --color-surface-subtle: #ECE6DA;
+  --color-line: #E2DBD0;
+  --color-pine: #1F4E43;
+  --color-pine-hover: #163B32;
+  --color-pine-soft: #E1EFEA;
+  --color-terracotta: #C4633E;
+  --color-terracotta-soft: #F8E5DD;
+  --color-ink: #1E2421;
+  --color-ink-muted: #5E6862;
+}
