@@ -8,7 +8,7 @@ Aplikasi web terintegrasi (**React + Express + Prisma + PostgreSQL**) untuk meng
 1. **Ashkhabil Abror Budihardjo (5027251049):** Database, Prisma Schema, Seed & Core Transaction
 2. **Anggota 2:** Express API Master, Filter/Pagination & Dashboard
 3. **Anggota 3:** Frontend React — Halaman Daftar & Detail Pengajuan
-4. **Anggota 4:** Frontend React — Form Pengajuan, Dashboard & Dokumentasi
+4. **Muhammad Salman Rifki Haq (5027251097):** Frontend React — Form Pengajuan, Dashboard & Dokumentasi
 ---
 
 ## Struktur Direktori
