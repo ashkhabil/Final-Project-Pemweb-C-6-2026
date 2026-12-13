@@ -4,6 +4,11 @@ Proyek Akhir Pemrograman Web (`ET234305`) — Semester 3, Departemen Teknologi I
 
 Aplikasi web terintegrasi (**React + Express + Prisma + PostgreSQL**) untuk mengelola proses pengajuan pembelian barang dan anggaran divisi organisasi/himpunan dari pengajuan hingga realisasi, lengkap dengan kontrol transisi status, validasi sisa anggaran, pencegahan aksi ganda, transaksi atomik (`prisma.$transaction`), audit log, dan dashboard monitoring.
 
+## Kontribusi Anggota Kelompok
+1. **Ashkhabil Abror Budihardjo (5027251049):** Database, Prisma Schema, Seed & Core Transaction
+2. **Anggota 2:** Express API Master, Filter/Pagination & Dashboard
+3. **Anggota 3:** Frontend React — Halaman Daftar & Detail Pengajuan
+4. **Anggota 4:** Frontend React — Form Pengajuan, Dashboard & Dokumentasi
 ---
 
 ## Struktur Direktori
@@ -111,9 +116,3 @@ Frontend berjalan di `http://localhost:5173`.
 
 ---
 
-## Kontribusi Anggota Kelompok
-*(Isi nama & NRP anggota di sini sebelum pengumpulan)*
-1. **Anggota 1:** Database, Prisma Schema, Seed & Core Transaction
-2. **Anggota 2:** Express API Master, Filter/Pagination & Dashboard
-3. **Anggota 3:** Frontend React — Halaman Daftar & Detail Pengajuan
-4. **Anggota 4:** Frontend React — Form Pengajuan, Dashboard & Dokumentasi
