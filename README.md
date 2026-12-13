@@ -6,7 +6,7 @@ Aplikasi web terintegrasi (**React + Express + Prisma + PostgreSQL**) untuk meng
 
 ## Kontribusi Anggota Kelompok
 1. **Ashkhabil Abror Budihardjo (5027251049):** Database, Prisma Schema, Seed & Core Transaction
-2. **Anggota 2:** Express API Master, Filter/Pagination & Dashboard
+2. **Kaisar Hanif Pratama (5027241029)** Express API Master, Filter/Pagination & Dashboard
 3. **Naila Anggun Eka Rizqy (5027251122):** Frontend React — Halaman Daftar & Detail Pengajuan
 4. **Muhammad Salman Rifki Haq (5027251097):** Frontend React — Form Pengajuan, Dashboard & Dokumentasi
 ---
