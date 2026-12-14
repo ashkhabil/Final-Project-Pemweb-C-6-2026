@@ -1,7 +1,7 @@
 /**
  * Halaman Daftar Pengajuan.
- * Menyediakan pencarian, filter dropdown dari backend (Status, Divisi, Tag),
- * pengurutan, dan pagination, lengkap dengan loading, empty, dan error state.
+ * Menyediakan pencarian (dengan debounce 300ms), filter dropdown dari backend (Status, Divisi, Tag),
+ * pengurutan, tombol Reset Filter, dan pagination, lengkap dengan loading, empty, dan error state.
  */
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,8 +17,9 @@ export default function PengajuanListPage() {
   const [divisiOptions, setDivisiOptions] = useState([]);
   const [tagOptions, setTagOptions] = useState([]);
 
-  // State filter, pencarian, urutan, dan halaman aktif
+  // State input pencarian (raw) dan versi debounced (dikirim ke API setelah jeda 300ms)
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [status, setStatus] = useState('');
   const [divisiId, setDivisiId] = useState('');
   const [tagId, setTagId] = useState('');
@@ -39,6 +40,15 @@ export default function PengajuanListPage() {
       .catch(() => {});
   }, []);
 
+  // Debounce 300ms pada input pencarian agar tidak memanggil API di setiap ketikan huruf
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
   // Ambil daftar pengajuan sesuai kombinasi query filter & pagination
   const fetchList = useCallback(async () => {
     setLoading(true);
@@ -50,7 +60,7 @@ export default function PengajuanListPage() {
         sortBy,
         sortOrder,
       });
-      if (search.trim()) params.set('search', search.trim());
+      if (debouncedSearch.trim()) params.set('search', debouncedSearch.trim());
       if (status) params.set('status', status);
       if (divisiId) params.set('divisiId', divisiId);
       if (tagId) params.set('tagId', tagId);
@@ -63,16 +73,29 @@ export default function PengajuanListPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status, divisiId, tagId, sortBy, sortOrder]);
+  }, [page, debouncedSearch, status, divisiId, tagId, sortBy, sortOrder]);
 
   // Refetch otomatis setiap kali filter, sort, atau halaman berubah
   useEffect(() => {
     fetchList();
   }, [fetchList]);
 
-  // Reset kembali ke halaman 1 setiap kali user mengubah filter/pencarian
+  // Reset kembali ke halaman 1 setiap kali user mengubah dropdown filter
   const handleFilterChange = (setter) => (e) => {
     setter(e.target.value);
+    setPage(1);
+  };
+
+  const hasActiveFilter = Boolean(search.trim() || status || divisiId || tagId);
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setDebouncedSearch('');
+    setStatus('');
+    setDivisiId('');
+    setTagId('');
+    setSortBy('createdAt');
+    setSortOrder('desc');
     setPage(1);
   };
 
@@ -83,12 +106,23 @@ export default function PengajuanListPage() {
           <h1 className="text-2xl font-bold tracking-tight text-ink">Daftar Pengajuan</h1>
           <p className="text-sm text-ink-muted">Total {meta.totalData} pengajuan ditemukan.</p>
         </div>
-        <Link
-          to="/pengajuan/baru"
-          className="px-4 py-2 rounded-lg bg-pine text-surface text-sm font-semibold hover:bg-pine-hover transition"
-        >
-          + Buat Pengajuan
-        </Link>
+        <div className="flex items-center gap-2">
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="px-3.5 py-2 rounded-lg border border-line bg-surface text-ink text-sm font-medium hover:bg-surface-subtle transition"
+            >
+              Reset Filter
+            </button>
+          )}
+          <Link
+            to="/pengajuan/baru"
+            className="px-4 py-2 rounded-lg bg-pine text-surface text-sm font-semibold hover:bg-pine-hover transition"
+          >
+            + Buat Pengajuan
+          </Link>
+        </div>
       </div>
 
       {/* Card bilah pencarian, filter dropdown, dan pengurutan */}
@@ -96,7 +130,7 @@ export default function PengajuanListPage() {
         <input
           type="text"
           value={search}
-          onChange={handleFilterChange(setSearch)}
+          onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari kode, judul, barang..."
           className="md:col-span-2 px-3 py-2 border border-line bg-canvas/50 rounded-lg text-sm focus:outline-none focus:border-pine"
         />
@@ -152,7 +186,20 @@ export default function PengajuanListPage() {
       {loading ? (
         <LoadingState />
       ) : items.length === 0 ? (
-        <EmptyState />
+        <div className="space-y-3">
+          <EmptyState />
+          {hasActiveFilter && (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="px-4 py-2 rounded-lg bg-pine text-surface text-sm font-semibold hover:bg-pine-hover transition"
+              >
+                Tampilkan Semua Data (Reset Filter)
+              </button>
+            </div>
+          )}
+        </div>
       ) : (
         <div className="bg-surface border border-line rounded-xl overflow-hidden transition duration-200 hover:border-pine/30 hover:shadow-sm">
           <table className="w-full text-sm text-left">
