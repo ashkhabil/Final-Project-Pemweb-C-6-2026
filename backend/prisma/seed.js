@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import { hashPassword } from '../src/lib/auth.js';
 
 const prisma = new PrismaClient();
 
@@ -13,6 +14,25 @@ async function main() {
   await prisma.tag.deleteMany();
   await prisma.kategori.deleteMany();
   await prisma.divisi.deleteMany();
+  await prisma.user.deleteMany();
+
+  // 0. Akun Login Default (User Biasa & Admin)
+  await prisma.user.createMany({
+    data: [
+      {
+        nama: 'Bendahara Admin',
+        email: 'admin@duitorganisasi.id',
+        passwordHash: hashPassword('admin123'),
+        role: 'ADMIN',
+      },
+      {
+        nama: 'Pengurus Divisi',
+        email: 'user@duitorganisasi.id',
+        passwordHash: hashPassword('user123'),
+        role: 'USER',
+      },
+    ],
+  });
 
   // 1. Master Divisi
   const [acara, perlengkapan, humas, riset] = await Promise.all([

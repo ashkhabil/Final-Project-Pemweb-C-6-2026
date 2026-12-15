@@ -7,6 +7,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 
+import authRoutes from './routes/auth.routes.js';
 import masterRoutes from './routes/master.routes.js';
 import pengajuanRoutes from './routes/pengajuan.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
@@ -26,6 +27,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 // Daftarkan semua kelompok route API
+app.use('/api/auth', authRoutes);
 app.use('/api', masterRoutes);
 app.use('/api/pengajuan', pengajuanRoutes);
 app.use('/api/dashboard', dashboardRoutes);

@@ -8,12 +8,26 @@ datasource db {
   directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
+enum RoleUser {
+  USER
+  ADMIN
+}
+
 enum StatusPengajuan {
   DIAJUKAN
   DISETUJUI
   DITOLAK
   SELESAI
   DIBATALKAN
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  nama         String
+  email        String   @unique
+  passwordHash String
+  role         RoleUser @default(USER)
+  createdAt    DateTime @default(now())
 }
 
 model Divisi {

@@ -6,12 +6,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { apiFetch, formatRupiah } from '../lib/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { LoadingState, ErrorAlert } from '../components/StateFeedback.jsx';
 
 export default function PengajuanDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -95,26 +97,34 @@ export default function PengajuanDetailPage() {
           </p>
         </div>
 
-        {/* Hanya tampilkan tombol aksi yang valid untuk status saat ini */}
-        <div className="flex flex-wrap gap-2">
+        {/* Tombol aksi sesuai status DAN role pengguna (verifikasi khusus ADMIN) */}
+        <div className="flex flex-wrap items-center gap-2">
           {data.status === 'DIAJUKAN' && (
             <>
-              <button
-                type="button"
-                disabled={actionLoading}
-                onClick={() => runAction('approve')}
-                className="px-4 py-2 rounded-lg bg-pine text-surface text-sm font-semibold hover:bg-pine-hover disabled:opacity-50 transition"
-              >
-                Setujui Pengajuan
-              </button>
-              <button
-                type="button"
-                disabled={actionLoading}
-                onClick={() => setShowRejectBox((v) => !v)}
-                className="px-4 py-2 rounded-lg bg-[#9E3B33] text-surface text-sm font-semibold hover:bg-[#822E27] disabled:opacity-50 transition"
-              >
-                Tolak
-              </button>
+              {isAdmin ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={() => runAction('approve')}
+                    className="px-4 py-2 rounded-lg bg-pine text-surface text-sm font-semibold hover:bg-pine-hover disabled:opacity-50 transition"
+                  >
+                    Setujui Pengajuan
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={() => setShowRejectBox((v) => !v)}
+                    className="px-4 py-2 rounded-lg bg-[#9E3B33] text-surface text-sm font-semibold hover:bg-[#822E27] disabled:opacity-50 transition"
+                  >
+                    Tolak
+                  </button>
+                </>
+              ) : (
+                <span className="px-3 py-1.5 rounded-lg bg-[#FBF0D9] border border-[#EED8A8] text-[#8A5A16] text-xs font-medium">
+                  Menunggu verifikasi Admin / Bendahara
+                </span>
+              )}
               <Link
                 to={`/pengajuan/${id}/edit`}
                 className="px-4 py-2 rounded-lg border border-line bg-surface text-ink text-sm font-medium hover:bg-surface-subtle transition"
@@ -132,7 +142,7 @@ export default function PengajuanDetailPage() {
             </>
           )}
 
-          {data.status === 'DISETUJUI' && (
+          {data.status === 'DISETUJUI' && isAdmin && (
             <>
               <button
                 type="button"

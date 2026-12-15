@@ -1,16 +1,22 @@
 /**
  * Helper komunikasi HTTP (Fetch API) ke backend Express dan formatter angka Rupiah.
+ * Otomatis menyisipkan header `Authorization: Bearer <token>` jika user sudah login.
  */
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
+export const AUTH_TOKEN_KEY = 'duitorganisasi_token';
+export const AUTH_USER_KEY = 'duitorganisasi_user';
+
 /**
  * Mengirim request ke endpoint backend, otomatis mem-parsing JSON,
- * dan melempar Error dengan pesan validasi/bisnis langsung dari API jika response !ok.
+ * menyertakan Bearer token bila tersedia, dan melempar Error dari API jika !ok.
  */
 export async function apiFetch(path, options = {}) {
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
   const res = await fetch(`${API_BASE}${path}`, {
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {}),
     },
     ...options,

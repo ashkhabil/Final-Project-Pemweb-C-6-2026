@@ -1,28 +1,28 @@
 /**
  * Route untuk Master Data (Divisi, Kategori, dan Tag).
- * Selain untuk halaman CRUD Master Data, endpoint GET-nya dipakai sebagai
- * sumber opsi dropdown dan filter di frontend React.
+ * Endpoint GET dipakai untuk dropdown di seluruh aplikasi; operasi ubah/hapus khusus ADMIN.
  */
 import { Router } from 'express';
 import * as master from '../controllers/master.controller.js';
+import { requireAuth, requireAdmin } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// Master Divisi (memiliki paguAnggaran dan sisaAnggaran)
+// Master Divisi
 router.get('/divisi', master.listDivisi);
-router.post('/divisi', master.createDivisi);
-router.put('/divisi/:id', master.updateDivisi);
-router.delete('/divisi/:id', master.deleteDivisi);
+router.post('/divisi', requireAuth, requireAdmin, master.createDivisi);
+router.put('/divisi/:id', requireAuth, requireAdmin, master.updateDivisi);
+router.delete('/divisi/:id', requireAuth, requireAdmin, master.deleteDivisi);
 
-// Master Kategori Barang (dipilih pada tiap item pengajuan)
+// Master Kategori Barang
 router.get('/kategori', master.listKategori);
-router.post('/kategori', master.createKategori);
-router.put('/kategori/:id', master.updateKategori);
-router.delete('/kategori/:id', master.deleteKategori);
+router.post('/kategori', requireAuth, requireAdmin, master.createKategori);
+router.put('/kategori/:id', requireAuth, requireAdmin, master.updateKategori);
+router.delete('/kategori/:id', requireAuth, requireAdmin, master.deleteKategori);
 
-// Master Tag (relasi Many-to-Many dengan Pengajuan via PengajuanTag)
+// Master Tag (M:N)
 router.get('/tags', master.listTags);
-router.post('/tags', master.createTag);
-router.delete('/tags/:id', master.deleteTag);
+router.post('/tags', requireAuth, requireAdmin, master.createTag);
+router.delete('/tags/:id', requireAuth, requireAdmin, master.deleteTag);
 
 export default router;
