@@ -11,8 +11,8 @@ Proyek Akhir Pemrograman Web (`ET234305`) — Semester 3, Departemen Teknologi I
 | :---: | :--- | :--- |
 | 1 | **Ashkhabil Abror Budihardjo** (`5027251049`) | Database PostgreSQL/Neon, Prisma Schema, Seed & Core Transaction (`pengajuan.service.js`) |
 | 2 | **Kaisar Hanif Pratama** (`5027241029`) | Express API Master Data, Filter/Sort/Pagination & Agregasi Dashboard |
-| 3 | **Naila Anggun Eka Rizqy** (`5027251122`) | Frontend React — Halaman Daftar Pengajuan, Detail Pengajuan & Aksi Status |
-| 4 | **Muhammad Salman Rifki Haq** (`5027251097`) | Frontend React — Form Multi-Item/Tag, Dashboard Monitoring, Master Data & Dokumentasi |
+| 3 | **Naila Anggun Eka Rizqy** (`5027251122`) | Frontend React — Halaman Daftar, Detail Pengajuan & Aksi Status |
+| 4 | **Muhammad Salman Rifki Haq** (`5027251097`) | Frontend React — Form Pengajuan, Dashboard & Dokumentasi |
 
 ---
 
